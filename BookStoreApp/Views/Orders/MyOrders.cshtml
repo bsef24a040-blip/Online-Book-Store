@@ -1,0 +1,36 @@
+﻿@model IEnumerable<BookStoreApp.Models.Order>
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container mt-4">
+    <h2>My Order History</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    @foreach (var order in Model)
+    {
+        <div class="card mb-3 shadow-sm">
+            <div class="card-header d-flex justify-content-between">
+                <span><strong>Order #@order.Id</strong> — @order.OrderDate.ToString("dd MMM yyyy hh:mm tt")</span>
+                <span class="badge bg-info text-dark">@order.Status</span>
+            </div>
+            <div class="card-body">
+                <p class="mb-2"><strong>Shipping to:</strong> @order.CustomerName (@order.Phone) — @order.ShippingAddress</p>
+                <ul class="list-group mb-2">
+                    @foreach (var item in order.OrderItems)
+                    {
+                        <li class="list-group-item d-flex justify-content-between">
+                            <span>@item.BookTitle (x @item.Quantity)</span>
+                            <span>Rs. @(item.Price* item.Quantity)</span>
+                        </li>
+                    }
+                </ul>
+                <h5 class="text-end text-success">Total: Rs. @order.TotalAmount</h5>
+            </div>
+        </div>
+    }
+</div>

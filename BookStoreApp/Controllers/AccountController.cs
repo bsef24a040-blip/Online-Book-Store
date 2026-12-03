@@ -7,6 +7,11 @@ namespace BookStoreApp.Controllers
 {
     public class AccountController : Controller
     {
+        [HttpGet]
+        public IActionResult AccessDenied()
+        {
+            return Content("Access Denied: Only Admin users can access Manage Orders.", "text/plain");
+        }
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
 

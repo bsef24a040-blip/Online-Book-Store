@@ -30,7 +30,7 @@ namespace BookStoreApp.Controllers
             };
             return View(vm);
         }
-
+        public IActionResult Privacy() => View();
         // 1. $.get endpoint (Live Stats & Books Data)
         [HttpGet]
         public IActionResult GetDashboardStats()

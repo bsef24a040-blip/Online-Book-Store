@@ -1,0 +1,55 @@
+﻿@model IEnumerable<BookStoreApp.Models.Order>
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">All Customer Orders (Admin)</h2>
+
+    <table class="table table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Order #</th>
+                <th>Customer</th>
+                <th>Phone &amp; Address</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>#@order.Id</td>
+                    <td>@order.CustomerName</td>
+                    <td>
+                        <div>@order.Phone</div>
+                        <small class="text-muted">@order.ShippingAddress</small>
+                    </td>
+                    <td>
+                        @if (order.OrderItems != null)
+                        {
+                            foreach (var item in order.OrderItems)
+                            {
+                                <div>@item.BookTitle x @item.Quantity</div>
+                            }
+                        }
+                    </td>
+                    <td>Rs. @order.TotalAmount</td>
+                    <td>
+                        <form asp-action="UpdateStatus" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="orderId" value="@order.Id" />
+                            <select name="status" class="form-select form-select-sm">
+                                <!option value="Pending" @(order.Status == "Pending" ? "selected" : "")>Pending</!option>
+                                <!option value="Shipped" @(order.Status == "Shipped" ? "selected" : "")>Shipped</!option>
+                                <!option value="Delivered" @(order.Status == "Delivered" ? "selected" : "")>Delivered</!option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
